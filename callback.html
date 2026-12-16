@@ -1,1 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok Login Callback | Smart Car Tips Studio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      padding: 40px 16px;
+      color: #1f2937;
+    }
+    .card {
+      max-width: 560px;
+      margin: 40px auto;
+      padding: 28px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h1 { font-size: 24px; }
+    #status { line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Smart Car Tips Studio</h1>
+    <h2>TikTok Login Callback</h2>
+    <p id="status" role="status">
+      Checking TikTok authorization response...
+    </p>
+  </main>
 
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const status = document.getElementById("status");
+
+    // Remove sensitive OAuth parameters from the address bar.
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+
+    if (params.has("error")) {
+      status.textContent =
+        "TikTok authorization was cancelled or denied.";
+    } else if (params.has("code")) {
+      status.textContent =
+        "TikTok authorization response received. " +
+        "Secure server-side verification is still required. " +
+        "The account is not connected yet.";
+    } else {
+      status.textContent =
+        "Callback page is working. " +
+        "Waiting for TikTok authorization.";
+    }
+  </script>
+</body>
+</html>
